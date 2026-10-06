@@ -1,0 +1,25 @@
+class Solution {
+    public int[] findMissingAndRepeatedValues(int[][] grid) {
+        //TC:o(n2), SC=O(1)
+
+        long n=(long)grid.length*grid[0].length;
+        long expectedsum=n*(n+1)/2;
+        long actualsum=0;
+        long expected_square_sum=n*(n+1)*(2*n+1)/6;
+        long actual_square_sum=0;
+        for(int i=0;i<grid.length;i++){
+            for(int j=0;j<grid[0].length;j++){
+                actualsum+=(long)grid[i][j];
+                actual_square_sum+=(long)grid[i][j]*grid[i][j];
+            }
+        }
+        //x-y
+        long diff=actualsum-expectedsum;
+        long square_diff=actual_square_sum-expected_square_sum; //x2-y2
+        long sum=square_diff/diff; //x+y
+        int repeated=(int)(diff+sum)/2;
+        int missing =(int)(sum-repeated);
+        
+        return new int[]{repeated,missing};
+    }
+}
