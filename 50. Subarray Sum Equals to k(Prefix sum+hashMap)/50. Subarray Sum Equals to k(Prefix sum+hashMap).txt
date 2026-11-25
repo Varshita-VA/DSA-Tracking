@@ -1,0 +1,22 @@
+class Solution {
+    public int subarraySum(int[] nums, int k) {
+        HashMap<Integer,Integer> hm = new HashMap<>();
+
+        //Approach: Prefix sum + Hashmap approach
+        //TC:O(n), SC:O(n)
+        //Single element exist so 
+        hm.put(0,1);
+
+        int sum=0;
+        int output=0;
+        for(int j=0;j<nums.length;j++){
+            sum+=nums[j];
+            if(hm.containsKey(sum-k)){
+                output+=hm.get(sum-k);
+            }
+            hm.put(sum, hm.getOrDefault(sum,0)+1);
+        }
+
+        return output;
+    }
+}
